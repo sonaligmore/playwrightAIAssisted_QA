@@ -1,0 +1,45 @@
+name: Playwright
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * *'
+
+jobs:
+  test:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
+      SAUCEDEMO_LOCKED_OUT_USERNAME: ${{ secrets.SAUCEDEMO_LOCKED_OUT_USERNAME }}
+      SAUCEDEMO_PROBLEM_USERNAME: ${{ secrets.SAUCEDEMO_PROBLEM_USERNAME }}
+      SAUCEDEMO_PERFORMANCE_USER: ${{ secrets.SAUCEDEMO_PERFORMANCE_USER }}
+      SAUCEDEMO_ERROR_USER: ${{ secrets.SAUCEDEMO_ERROR_USER }}
+      SAUCEDEMO_VISUAL_USER: ${{ secrets.SAUCEDEMO_VISUAL_USER }}
+      SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
+      RESTFUL_BOOKER_USERNAME: ${{ secrets.RESTFUL_BOOKER_USERNAME }}
+      RESTFUL_BOOKER_PASSWORD: ${{ secrets.RESTFUL_BOOKER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - name: Run smoke tests on pull requests
+        if: github.event_name == 'pull_request'
+        run: npx playwright test --grep @smoke
+      - name: Run full suite on schedule
+        if: github.event_name == 'schedule'
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

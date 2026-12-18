@@ -1,0 +1,23 @@
+{
+  "name": "playwright-ai-test-framework",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "dotenv": "latest",
+    "eslint": "latest",
+    "eslint-plugin-playwright": "latest",
+    "typescript": "latest",
+    "typescript-eslint": "latest"
+  }
+}
