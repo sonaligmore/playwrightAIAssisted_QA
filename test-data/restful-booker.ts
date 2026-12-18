@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { requiredEnvironmentValue } from '../utils/environment';
+import { getCredentials, type Credentials } from './credentials';
 
 export type BookingData = {
   firstname: string;
@@ -18,16 +18,10 @@ export type CreatedBooking = {
   booking: BookingData;
 };
 
-export type RestfulBookerCredentials = {
-  username: string;
-  password: string;
-};
+export type RestfulBookerCredentials = Credentials;
 
 export function getRestfulBookerCredentials(): RestfulBookerCredentials {
-  return {
-    username: requiredEnvironmentValue('RESTFUL_BOOKER_USERNAME'),
-    password: requiredEnvironmentValue('RESTFUL_BOOKER_PASSWORD'),
-  };
+  return getCredentials('restfulBooker');
 }
 
 export function createBookingData(): BookingData {

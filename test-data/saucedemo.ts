@@ -1,9 +1,10 @@
-import { requiredEnvironmentValue } from '../utils/environment';
+import {
+  getCredentials,
+  type CredentialAccount,
+  type Credentials,
+} from './credentials';
 
-export type Credentials = {
-  username: string;
-  password: string;
-};
+export type { Credentials } from './credentials';
 
 export type SauceDemoUserType =
   | 'standard'
@@ -19,22 +20,19 @@ export type Product = {
   price: string;
 };
 
-const usernameEnvironmentVariables: Record<SauceDemoUserType, string> = {
-  standard: 'SAUCEDEMO_USERNAME',
-  lockedOut: 'SAUCEDEMO_LOCKED_OUT_USERNAME',
-  problem: 'SAUCEDEMO_PROBLEM_USERNAME',
-  performanceGlitch: 'SAUCEDEMO_PERFORMANCE_USER',
-  error: 'SAUCEDEMO_ERROR_USER',
-  visual: 'SAUCEDEMO_VISUAL_USER',
+const credentialAccounts: Record<SauceDemoUserType, CredentialAccount> = {
+  standard: 'saucedemo.standard',
+  lockedOut: 'saucedemo.lockedOut',
+  problem: 'saucedemo.problem',
+  performanceGlitch: 'saucedemo.performanceGlitch',
+  error: 'saucedemo.error',
+  visual: 'saucedemo.visual',
 };
 
 export function getSauceDemoCredentials(
   userType: SauceDemoUserType = 'standard',
 ): Credentials {
-  return {
-    username: requiredEnvironmentValue(usernameEnvironmentVariables[userType]),
-    password: requiredEnvironmentValue('SAUCEDEMO_PASSWORD'),
-  };
+  return getCredentials(credentialAccounts[userType]);
 }
 
 export const inventoryProducts: Product[] = [

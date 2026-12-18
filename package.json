@@ -8,6 +8,7 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
+    "credentials:csv": "node scripts/create-credentials-csv.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
