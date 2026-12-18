@@ -39,6 +39,16 @@ jobs:
       - name: Run smoke tests on pushes and pull requests
         if: github.event_name == 'push' || github.event_name == 'pull_request'
         run: npx playwright test --grep @smoke
+      - name: Run tests on manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PLAYWRIGHT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$PLAYWRIGHT_TAG" ]; then
+            npx playwright test --grep "$PLAYWRIGHT_TAG"
+          else
+            npx playwright test
+          fi
       - name: Run full suite on schedule
         if: github.event_name == 'schedule'
         run: npx playwright test
