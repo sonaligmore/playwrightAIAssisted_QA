@@ -26,14 +26,16 @@ cp test-data/credentials.example.csv test-data/credentials.csv
 ```
 
 Fill `test-data/credentials.csv` with the account usernames and passwords. The
-CSV is git-ignored; `credentials.example.csv` documents the expected account
-names and columns. `BASE_URL` and `API_BASE_URL` default to the public demo URLs.
-The tests load credentials from the CSV and report a clear error if it is
-missing or incomplete.
+CSV uses the same account names and columns as
+`test-data/credentials.example.csv`. The tests load credentials from the CSV
+and report a clear error if it is missing or incomplete. Because GitHub Actions
+checks out the repository before testing, the CSV must be available in the
+repository for CI runs. Only use non-sensitive demo/test credentials in this
+tracked file; do not put private or production credentials in source control.
+`BASE_URL` and `API_BASE_URL` default to the public demo URLs.
 
-GitHub Actions generates the CSV at run time from repository secrets. Configure
-the `BASE_URL` and `API_BASE_URL` repository variables and the credential
-secrets used in `.github/workflows/playwright.yml`.
+Configure the `BASE_URL` and `API_BASE_URL` repository variables if you need to
+override the public demo URLs.
 
 ## Commands
 
@@ -63,7 +65,6 @@ playwright.config.ts
 .github/workflows/playwright.yml
 ```
 
-The GitHub Actions workflow runs tagged smoke tests on pushes and pull requests,
-and the full suite nightly. Configure the `BASE_URL` and `API_BASE_URL`
-repository variables and the credential repository secrets referenced by the
-workflow.
+The GitHub Actions workflow runs tagged smoke tests on pushes and pull requests.
+Manual runs execute the full suite by default; enter a tag such as `@smoke` to
+run only matching tests.
