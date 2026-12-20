@@ -126,10 +126,14 @@ test.describe('Restful Booker read and create bookings', () => {
     });
 
     await test.step('GET-06 filters by check-in date', async () => {
+      const checkinFilterDate = new Date(
+        `${created.booking.bookingdates.checkin}T00:00:00.000Z`,
+      );
+      checkinFilterDate.setUTCDate(checkinFilterDate.getUTCDate() - 1);
       const ids = await bookingIdsForFilter(
         request,
         'checkin',
-        created.booking.bookingdates.checkin,
+        checkinFilterDate.toISOString().slice(0, 10),
       );
       expect(ids).toContain(created.bookingid);
     });
