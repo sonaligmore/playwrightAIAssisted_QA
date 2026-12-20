@@ -45,9 +45,16 @@ npm run test:smoke     # Run tests tagged @smoke
 npm run test:headed    # Run with a visible browser
 npm run test:ui        # Open Playwright's UI mode
 npm run report         # Open the latest HTML report
+npm run allure:generate # Generate the Allure report after a test run
+npm run allure:open     # Open the generated Allure report
 npm run lint           # Run ESLint
 npm run typecheck      # Run the TypeScript compiler
 ```
+
+Playwright writes Allure results to `allure-results/` on every run. Run
+`npm run allure:generate` after the tests to create the HTML report in
+`allure-report/`. GitHub Actions generates the report and includes it with the
+test artifacts.
 
 ## Project layout
 

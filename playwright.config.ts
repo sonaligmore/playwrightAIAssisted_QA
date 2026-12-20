@@ -15,11 +15,13 @@ export default defineConfig({
   },
   reporter: isCI
     ? [
+        ['allure-playwright', { resultsDir: 'allure-results' }],
         ['html', { open: 'never' }],
         ['github'],
         ['junit', { outputFile: 'test-results/junit.xml' }],
       ]
     : [
+        ['allure-playwright', { resultsDir: 'allure-results' }],
         ['html', { open: 'never' }],
         ['list'],
       ],

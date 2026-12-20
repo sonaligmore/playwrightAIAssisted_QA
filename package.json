@@ -8,6 +8,8 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
     "credentials:csv": "node scripts/create-credentials-csv.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
@@ -15,6 +17,8 @@
   "devDependencies": {
     "@playwright/test": "latest",
     "@types/node": "latest",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
     "dotenv": "latest",
     "eslint": "latest",
     "eslint-plugin-playwright": "latest",

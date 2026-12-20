@@ -1,6 +1,8 @@
 node_modules/
 .env
 playwright-report/
+allure-results/
+allure-report/
 test-results/
 blob-report/
 playwright/.cache/

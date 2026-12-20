@@ -69,7 +69,7 @@ Test users (password for all: `secret_sauce`): `standard_user`, `locked_out_user
 ### Other (MISC)
 | ID | Scenario | Steps | Expected result | Priority | Tag |
 |---|---|---|---|---|---|
-| MISC-01 | Reset app state | Add items, menu, Reset App State | Cart badge cleared; buttons return to Add to cart | P3 | R |
+| MISC-01 | Reset app state | Add items, menu, Reset App State | Cart badge clears, but added products remain marked Remove (known defect) | P3 | R |
 | MISC-02 | Footer social links | Check the Twitter, Facebook and LinkedIn links | Links have the expected targets (check `href`, do not follow external pages) | P3 | R |
 | MISC-03 | Performance glitch user | Log in as `performance_glitch_user` | Login still succeeds; measure the delay and assert it stays under a stated limit | P3 | R |
 

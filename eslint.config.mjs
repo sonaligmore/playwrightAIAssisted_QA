@@ -5,6 +5,8 @@ export default tseslint.config(
   {
     ignores: [
       'node_modules/**',
+      'allure-report/**',
+      'allure-results/**',
       'playwright-report/**',
       'test-results/**',
     ],

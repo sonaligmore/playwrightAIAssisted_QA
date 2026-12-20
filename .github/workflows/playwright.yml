@@ -42,11 +42,16 @@ jobs:
       - name: Run full suite on schedule
         if: github.event_name == 'schedule'
         run: npx playwright test
+      - name: Generate Allure report
+        if: always() && hashFiles('allure-results/*.json') != ''
+        run: npm run allure:generate
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-results
+          name: playwright-and-allure-results
           path: |
             playwright-report/
+            allure-results/
+            allure-report/
             test-results/
           retention-days: 14
